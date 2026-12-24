@@ -1,0 +1,157 @@
+Python 3.14.6 NumPy 2.4.6
+pe.sv de96c4315023e724c7ef03b329b08a7f94bb8229185fef8fd55ee58b3c0dffc1
+systolic_array.sv b5d0986f3adf70e7eadc0b4d11f4efde6613832a182f24a0a03b3611dff399d7
+tile2.sv d314b21ff0d4c2341a36c345e3732a04140c13c714cb9dfdc9e1280af7b5e5d9
+tb_array.sv 1b6c29d52545af99bd9330882feb5a10e77704844639fdce66358ef508f33e57
+tb_pe.sv 541c66588da23f78dfd31b3ba6ee63cf4e3be736110427087b8ed156d2aec327
+tb_tile2.sv 4a51ea8a2f58506b6fd04fdd2c420b915ffc6778e16b0db5dd6fc92c8e08ee59
+core.xdc bb7bedc455949270403d2c05da3b2db12bb6e714b452e7cf6bd48fd13f1baabf
+golden.py a8433952121e70ede529e68473346394e363cc756e22b07a08929643d252de06
+array_vectors.py 4a54905ec4e1bb6babdbbf54eba5486da39db4f05cfab4a18520e4dc83bd01d2
+run.py 2d87bc7771cae79954339c64fb109d9521e64100ebbb4f9615f54539bb67f51b
+PASS golden: 5 matrices, 2 wrap boundaries, 2 invalid K
+> <IVERILOG_BIN>\iverilog.CMD -g2012 -s tb_pe -o pe.vvp ../rtl/pe.sv ../rtl/tile2.sv ../sim/tb_pe.sv
+ exit= 0
+> <IVERILOG_BIN>\vvp.CMD pe.vvp +fault
+FATAL: ../sim/tb_pe.sv:24: MAC mismatch cycle=2 expected=16385 actual=16384
+       Time: 36000  Scope: tb_pe.tick exit= 1
+PASS expected rejection
+> <IVERILOG_BIN>\vvp.CMD pe.vvp
+PASS PE cycles=328798
+../sim/tb_pe.sv:66: $finish called at 3287986000 (1ps) exit= 0
+> <IVERILOG_BIN>\vvp.CMD pe.vvp +wave
+VCD info: dumpfile pe.vcd opened for output.
+PASS PE cycles=79
+../sim/tb_pe.sv:66: $finish called at 796000 (1ps) exit= 0
+> <IVERILOG_BIN>\iverilog.CMD -g2012 -s tb_tile2 -o tile2.vvp ../rtl/pe.sv ../rtl/tile2.sv ../sim/tb_tile2.sv
+ exit= 0
+> <IVERILOG_BIN>\vvp.CMD tile2.vvp +skew_fault
+VCD info: dumpfile tile2.vcd opened for output.
+gap=0 edge=0 acc=0,0,0,0 done=0
+gap=0 edge=1 acc=7,0,0,0 done=0
+FATAL: ../sim/tb_tile2.sv:13: tile mismatch gap=0 edge=2 got=-11,10,-28,0
+       Time: 46000  Scope: tb_tile2.check exit= 1
+PASS expected rejection
+> <IVERILOG_BIN>\vvp.CMD tile2.vvp
+VCD info: dumpfile tile2.vcd opened for output.
+gap=0 edge=0 acc=0,0,0,0 done=0
+gap=0 edge=1 acc=7,0,0,0 done=0
+gap=0 edge=2 acc=-11,-8,-28,0 done=0
+gap=0 edge=3 acc=-44,-28,17,32 done=0
+gap=0 edge=4 acc=-44,8,83,82 done=0
+gap=0 edge=5 acc=-44,8,83,10 done=0
+gap=0 edge=6 acc=-44,8,83,10 done=0
+gap=0 edge=7 acc=-44,8,83,10 done=0
+gap=0 edge=8 acc=-44,8,83,10 done=0
+gap=0 edge=9 acc=-44,8,83,10 done=1
+gap=1 edge=0 acc=0,0,0,0 done=0
+gap=1 edge=1 acc=7,0,0,0 done=0
+gap=1 edge=2 acc=7,-8,-28,0 done=0
+gap=1 edge=3 acc=-11,-8,-28,32 done=0
+gap=1 edge=4 acc=-44,-28,17,32 done=0
+gap=1 edge=5 acc=-44,8,83,82 done=0
+gap=1 edge=6 acc=-44,8,83,10 done=0
+gap=1 edge=7 acc=-44,8,83,10 done=0
+gap=1 edge=8 acc=-44,8,83,10 done=0
+gap=1 edge=9 acc=-44,8,83,10 done=0
+gap=1 edge=10 acc=-44,8,83,10 done=1
+PASS tile2 edges=21 outputs=8
+../sim/tb_tile2.sv:58: $finish called at 236000 (1ps) exit= 0
+> <IVERILOG_BIN>\iverilog.CMD -V
+Icarus Verilog version 13.0 (stable) (v13_0)
+
+Copyright (c) 2000-2026 Stephen Williams (steve@icarus.com)
+
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along
+  with this program; if not, write to the Free Software Foundation, Inc.,
+  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+
+Icarus Verilog Preprocessor version 13.0 (stable) (v13_0)
+
+Copyright (c) 1999-2026 Stephen Williams (steve@icarus.com)
+
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along
+  with this program; if not, write to the Free Software Foundation, Inc.,
+  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+
+Icarus Verilog Parser/Elaborator version 13.0 (stable) (v13_0)
+
+Copyright (c) 1998-2026 Stephen Williams (steve@icarus.com)
+
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along
+  with this program; if not, write to the Free Software Foundation, Inc.,
+  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+
+ FLAGS DLL vvp.tgt
+vvp.tgt: Icarus Verilog VVP Code Generator 13.0 (stable) (v13_0)
+
+Copyright (c) 2001-2026 Stephen Williams (steve@icarus.com)
+
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along
+  with this program; if not, write to the Free Software Foundation, Inc.,
+  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA. exit= 0
+> <IVERILOG_BIN>\iverilog.CMD -g2012 -s tb_array -o array.vvp ../rtl/pe.sv ../rtl/systolic_array.sv ../sim/tb_array.sv
+ exit= 0
+vectors=array-0.txt seed=20261223 random=0 coverage={'K=1..4': 0, 'K=5..65': 0, 'K=66..256': 0} input_bubbles=0 output_stalls=0 sha256=75ebbc76295a7bdaff21b03f1ceae8892f6b60ba29ece37d0bf8fa75ad3fe8ab
+> <IVERILOG_BIN>\vvp.CMD array.vvp +vectors=array-0.txt +bad_answer
+FATAL: ../sim/tb_array.sv:33: case=0 edge=16 expected=1 got=0
+       Time: 175000  Scope: tb_array.step exit= 1
+PASS expected rejection
+> <IVERILOG_BIN>\vvp.CMD array.vvp +vectors=array-0.txt +wave=array4.vcd
+VCD info: dumpfile array4.vcd opened for output.
+directed 0 K=1 cycles=24
+directed 1 K=3 cycles=26
+directed 2 K=256 cycles=279
+directed 3 K=64 cycles=87
+directed 4 K=5 cycles=38
+PASS array cases=5 outputs=80 cycles=484
+../sim/tb_array.sv:132: $finish called at 4846000 (1ps) exit= 0
+vectors=array-100.txt seed=20261223 random=100 coverage={'K=1..4': 34, 'K=5..65': 33, 'K=66..256': 33} input_bubbles=71 output_stalls=72 sha256=59b6f30d7d3bac8193a5f97a2fd793315595c34ca1ff08bf679819d0981d8a4a
+> <IVERILOG_BIN>\vvp.CMD array.vvp +vectors=array-100.txt
+PASS array cases=100 outputs=1600 cycles=14151
+../sim/tb_array.sv:132: $finish called at 141516000 (1ps) exit= 0
+vectors=array-1000.txt seed=20261223 random=1000 coverage={'K=1..4': 334, 'K=5..65': 333, 'K=66..256': 333} input_bubbles=702 output_stalls=748 sha256=f252b763092339cb659f858805a39485138b44e7a3ea6a6e9952edf5c1d4bcbf
+> <IVERILOG_BIN>\vvp.CMD array.vvp +vectors=array-1000.txt
+PASS array cases=1000 outputs=16000 cycles=149605
+../sim/tb_array.sv:132: $finish called at 1496056000 (1ps) exit= 0
+ALL PASS

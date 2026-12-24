@@ -1,0 +1,8 @@
+build/
+__pycache__/
+/.Xil/
+/vivado*.jou
+/vivado*.log
+/vivado_featurestore.json
+/clockInfo.txt
+

@@ -1,0 +1,57 @@
+Python 3.14.6 NumPy 2.4.6
+pe.sv de96c4315023e724c7ef03b329b08a7f94bb8229185fef8fd55ee58b3c0dffc1
+tile2.sv d314b21ff0d4c2341a36c345e3732a04140c13c714cb9dfdc9e1280af7b5e5d9
+tb_pe.sv 541c66588da23f78dfd31b3ba6ee63cf4e3be736110427087b8ed156d2aec327
+tb_tile2.sv 4a51ea8a2f58506b6fd04fdd2c420b915ffc6778e16b0db5dd6fc92c8e08ee59
+core.xdc bb7bedc455949270403d2c05da3b2db12bb6e714b452e7cf6bd48fd13f1baabf
+golden.py a8433952121e70ede529e68473346394e363cc756e22b07a08929643d252de06
+run.py ac45b570381dd40e5c5f2484b52a684f15685588d8370296564321240a372907
+PASS golden: 5 matrices, 2 wrap boundaries, 2 invalid K
+> <IVERILOG_BIN>\iverilog.CMD -g2012 -s tb_pe -o pe.vvp ../rtl/pe.sv ../rtl/tile2.sv ../sim/tb_pe.sv
+ exit= 0
+> <IVERILOG_BIN>\vvp.CMD pe.vvp +fault
+FATAL: ../sim/tb_pe.sv:24: MAC mismatch cycle=2 expected=16385 actual=16384
+       Time: 36000  Scope: tb_pe.tick exit= 1
+PASS expected rejection
+> <IVERILOG_BIN>\vvp.CMD pe.vvp
+PASS PE cycles=328798
+../sim/tb_pe.sv:66: $finish called at 3287986000 (1ps) exit= 0
+> <IVERILOG_BIN>\vvp.CMD pe.vvp +wave
+VCD info: dumpfile pe.vcd opened for output.
+PASS PE cycles=79
+../sim/tb_pe.sv:66: $finish called at 796000 (1ps) exit= 0
+> <IVERILOG_BIN>\iverilog.CMD -g2012 -s tb_tile2 -o tile2.vvp ../rtl/pe.sv ../rtl/tile2.sv ../sim/tb_tile2.sv
+ exit= 0
+> <IVERILOG_BIN>\vvp.CMD tile2.vvp +skew_fault
+VCD info: dumpfile tile2.vcd opened for output.
+gap=0 edge=0 acc=0,0,0,0 done=0
+gap=0 edge=1 acc=7,0,0,0 done=0
+FATAL: ../sim/tb_tile2.sv:13: tile mismatch gap=0 edge=2 got=-11,10,-28,0
+       Time: 46000  Scope: tb_tile2.check exit= 1
+PASS expected rejection
+> <IVERILOG_BIN>\vvp.CMD tile2.vvp
+VCD info: dumpfile tile2.vcd opened for output.
+gap=0 edge=0 acc=0,0,0,0 done=0
+gap=0 edge=1 acc=7,0,0,0 done=0
+gap=0 edge=2 acc=-11,-8,-28,0 done=0
+gap=0 edge=3 acc=-44,-28,17,32 done=0
+gap=0 edge=4 acc=-44,8,83,82 done=0
+gap=0 edge=5 acc=-44,8,83,10 done=0
+gap=0 edge=6 acc=-44,8,83,10 done=0
+gap=0 edge=7 acc=-44,8,83,10 done=0
+gap=0 edge=8 acc=-44,8,83,10 done=0
+gap=0 edge=9 acc=-44,8,83,10 done=1
+gap=1 edge=0 acc=0,0,0,0 done=0
+gap=1 edge=1 acc=7,0,0,0 done=0
+gap=1 edge=2 acc=7,-8,-28,0 done=0
+gap=1 edge=3 acc=-11,-8,-28,32 done=0
+gap=1 edge=4 acc=-44,-28,17,32 done=0
+gap=1 edge=5 acc=-44,8,83,82 done=0
+gap=1 edge=6 acc=-44,8,83,10 done=0
+gap=1 edge=7 acc=-44,8,83,10 done=0
+gap=1 edge=8 acc=-44,8,83,10 done=0
+gap=1 edge=9 acc=-44,8,83,10 done=0
+gap=1 edge=10 acc=-44,8,83,10 done=1
+PASS tile2 edges=21 outputs=8
+../sim/tb_tile2.sv:58: $finish called at 236000 (1ps) exit= 0
+ALL PASS

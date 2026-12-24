@@ -1,0 +1,2 @@
+Vivado 2026.2, part xck26-sfvc784-2LV-c, D=4, 10 ns, OOC, HD.CLK_SRC=BUFGCE_X0Y48
+Input delay max/min +1.000/+0.200 ns, output delay max/min +1.000/-0.200 ns

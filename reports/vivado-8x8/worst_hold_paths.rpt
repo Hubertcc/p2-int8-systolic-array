@@ -1,0 +1,218 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date              : Wed Dec 23 23:39:58 2026
+| Host              : <HOST>
+| Command           : report_timing -delay_type min -max_paths 5 -file <REPO>/reports/vivado-8x8/worst_hold_paths.rpt
+| Design            : systolic_array
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.31 12-08-2025
+| Design State      : Routed
+| Temperature Grade : C
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -1.687ns  (arrival time - required time)
+  Source:                 b_lanes[59]
+                            (input port clocked by core_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            boundary[7].delay_lane[1].north_q_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             core_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (core_clk rise@0.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        0.016ns  (logic 0.000ns (0.000%)  route 0.016ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.200ns
+  Clock Path Skew:        1.800ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.800ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                         input delay                  0.200     0.200    
+                                                      0.000     0.200 r  b_lanes[59] (IN)
+                         net (fo=0)                   0.016     0.216    b_lanes[59]
+    SLICE_X9Y166         FDRE                                         r  boundary[7].delay_lane[1].north_q_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=4301, unset)         1.800     1.800    clk
+    SLICE_X9Y166         FDRE                                         r  boundary[7].delay_lane[1].north_q_reg[3]/C
+                         clock pessimism              0.000     1.800    
+    SLICE_X9Y166         FDRE (Hold_FFF2_SLICEL_C_D)
+                                                      0.103     1.903    boundary[7].delay_lane[1].north_q_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -1.903    
+                         arrival time                           0.216    
+  -------------------------------------------------------------------
+                         slack                                 -1.687    
+
+Slack (VIOLATED) :        -1.685ns  (arrival time - required time)
+  Source:                 b_lanes[63]
+                            (input port clocked by core_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            boundary[7].delay_lane[1].north_q_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             core_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (core_clk rise@0.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        0.020ns  (logic 0.000ns (0.000%)  route 0.020ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.200ns
+  Clock Path Skew:        1.803ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.803ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                         input delay                  0.200     0.200    
+                                                      0.000     0.200 r  b_lanes[63] (IN)
+                         net (fo=0)                   0.020     0.220    b_lanes[63]
+    SLICE_X10Y165        FDRE                                         r  boundary[7].delay_lane[1].north_q_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=4301, unset)         1.803     1.803    clk
+    SLICE_X10Y165        FDRE                                         r  boundary[7].delay_lane[1].north_q_reg[7]/C
+                         clock pessimism              0.000     1.803    
+    SLICE_X10Y165        FDRE (Hold_EFF2_SLICEM_C_D)
+                                                      0.102     1.905    boundary[7].delay_lane[1].north_q_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -1.905    
+                         arrival time                           0.220    
+  -------------------------------------------------------------------
+                         slack                                 -1.685    
+
+Slack (VIOLATED) :        -1.685ns  (arrival time - required time)
+  Source:                 b_lanes[61]
+                            (input port clocked by core_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            boundary[7].delay_lane[1].north_q_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             core_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (core_clk rise@0.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        0.021ns  (logic 0.000ns (0.000%)  route 0.021ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.200ns
+  Clock Path Skew:        1.805ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.805ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                         input delay                  0.200     0.200    
+                                                      0.000     0.200 r  b_lanes[61] (IN)
+                         net (fo=0)                   0.021     0.221    b_lanes[61]
+    SLICE_X10Y167        FDRE                                         r  boundary[7].delay_lane[1].north_q_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=4301, unset)         1.805     1.805    clk
+    SLICE_X10Y167        FDRE                                         r  boundary[7].delay_lane[1].north_q_reg[5]/C
+                         clock pessimism              0.000     1.805    
+    SLICE_X10Y167        FDRE (Hold_EFF_SLICEM_C_D)
+                                                      0.101     1.906    boundary[7].delay_lane[1].north_q_reg[5]
+  -------------------------------------------------------------------
+                         required time                         -1.906    
+                         arrival time                           0.221    
+  -------------------------------------------------------------------
+                         slack                                 -1.685    
+
+Slack (VIOLATED) :        -1.685ns  (arrival time - required time)
+  Source:                 b_lanes[57]
+                            (input port clocked by core_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            boundary[7].delay_lane[1].north_q_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             core_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (core_clk rise@0.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        0.017ns  (logic 0.000ns (0.000%)  route 0.017ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.200ns
+  Clock Path Skew:        1.800ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.800ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                         input delay                  0.200     0.200    
+                                                      0.000     0.200 r  b_lanes[57] (IN)
+                         net (fo=0)                   0.017     0.217    b_lanes[57]
+    SLICE_X9Y166         FDRE                                         r  boundary[7].delay_lane[1].north_q_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=4301, unset)         1.800     1.800    clk
+    SLICE_X9Y166         FDRE                                         r  boundary[7].delay_lane[1].north_q_reg[1]/C
+                         clock pessimism              0.000     1.800    
+    SLICE_X9Y166         FDRE (Hold_EFF2_SLICEL_C_D)
+                                                      0.102     1.902    boundary[7].delay_lane[1].north_q_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -1.902    
+                         arrival time                           0.217    
+  -------------------------------------------------------------------
+                         slack                                 -1.685    
+
+Slack (VIOLATED) :        -1.683ns  (arrival time - required time)
+  Source:                 b_lanes[62]
+                            (input port clocked by core_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            boundary[7].delay_lane[1].north_q_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             core_clk
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (core_clk rise@0.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        0.021ns  (logic 0.000ns (0.000%)  route 0.021ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.200ns
+  Clock Path Skew:        1.803ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.803ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                         input delay                  0.200     0.200    
+                                                      0.000     0.200 r  b_lanes[62] (IN)
+                         net (fo=0)                   0.021     0.221    b_lanes[62]
+    SLICE_X10Y165        FDRE                                         r  boundary[7].delay_lane[1].north_q_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=4301, unset)         1.803     1.803    clk
+    SLICE_X10Y165        FDRE                                         r  boundary[7].delay_lane[1].north_q_reg[6]/C
+                         clock pessimism              0.000     1.803    
+    SLICE_X10Y165        FDRE (Hold_EFF_SLICEM_C_D)
+                                                      0.101     1.904    boundary[7].delay_lane[1].north_q_reg[6]
+  -------------------------------------------------------------------
+                         required time                         -1.904    
+                         arrival time                           0.221    
+  -------------------------------------------------------------------
+                         slack                                 -1.683    
+
+
+
+

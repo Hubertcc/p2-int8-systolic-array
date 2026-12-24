@@ -1,0 +1,532 @@
+Icarus Verilog version 13.0 (stable) (v13_0)
+rtl/pe.sv de96c4315023e724c7ef03b329b08a7f94bb8229185fef8fd55ee58b3c0dffc1
+rtl/systolic_array.sv b5d0986f3adf70e7eadc0b4d11f4efde6613832a182f24a0a03b3611dff399d7
+sim/tb_array.sv fa927a6ef9c11381a623efacd35bc8018bc63ec2743c34418098733dadbf26be
+golden.py a8433952121e70ede529e68473346394e363cc756e22b07a08929643d252de06
+array_vectors.py 09d8794a4429129bbcc3a33bfc4965fbe9671712c8da5919209956684efe3b6e
+run_g8.py 52511102c2f9472658a5a2114848781d7a0562c4b35ef1f428b8d6b1323f88f9
+vectors=directed.txt seed=20261223 random=0 case_start=0 coverage={'K=1..4': 0, 'K=5..65': 0, 'K=66..256': 0} input_bubbles=0 output_stalls=0 sha256=8cf1da3881024eb09b79656ab91a4ec87cbbcf4e04fcab06cc6bd3841c9a0611
+FATAL: ../../sim/tb_array.sv:34: case=0 edge=40 expected=1 got=0
+       Time: 415000  Scope: tb_array.step
+
+PASS expected rejection
+directed.txt, 2.3s
+VCD info: dumpfile array16.vcd opened for output.
+directed 0 K=1 cycles=288
+directed 1 K=3 cycles=290
+directed 2 K=256 cycles=543
+directed 3 K=64 cycles=351
+directed 4 K=5 cycles=302
+PASS array cases=5 outputs=1280 cycles=1828
+../../sim/tb_array.sv:135: $finish called at 18286000 (1ps)
+
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "<REPO>/rtl/pe.sv" into library work
+INFO: [VRFC 10-311] analyzing module mac
+INFO: [VRFC 10-311] analyzing module pe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "<REPO>/rtl/systolic_array.sv" into library work
+INFO: [VRFC 10-311] analyzing module systolic_array
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "<REPO>/sim/tb_array.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_array
+
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: <VIVADO_DIR>/bin/unwrapped/win64.o/xelab.exe tb_array -generic_top D=16 -s g8 -mt 2 
+INFO: [XSIM 43-3493] Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.mac
+Compiling module work.pe
+Compiling module work.systolic_array(D=16)
+Compiling module work.tb_array(D=16)
+Built simulation snapshot g8
+
+directed.txt, 3.5s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:51:58 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../directed.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+directed 0 K=1 cycles=288
+directed 1 K=3 cycles=290
+directed 2 K=256 cycles=543
+directed 3 K=64 cycles=351
+directed 4 K=5 cycles=302
+PASS array cases=5 outputs=1280 cycles=1828
+$finish called at time : 18286 ns : File "<REPO>/sim/tb_array.sv" Line 135
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:52:00 2026...
+
+vectors=case-00000.txt seed=20261223 random=500 case_start=0 coverage={'K=1..4': 167, 'K=5..65': 167, 'K=66..256': 166} input_bubbles=353 output_stalls=372 sha256=c64a7e35369fcf00e3883e74aeebbd878874215f8d2e30840bf8e62cb35903d7
+vectors=case-00500.txt seed=20261223 random=500 case_start=500 coverage={'K=1..4': 167, 'K=5..65': 166, 'K=66..256': 167} input_bubbles=360 output_stalls=376 sha256=150fb8a301211cbbf62aa4cef3bb22b87d7373ea84a3df29339408affb4b5569
+vectors=case-01000.txt seed=20261223 random=500 case_start=1000 coverage={'K=1..4': 166, 'K=5..65': 167, 'K=66..256': 167} input_bubbles=359 output_stalls=376 sha256=0ff30360c13aa4ed0c47706b6f87b09cf1ceaae8be6eb7a32ac5ad9478966331
+vectors=case-01500.txt seed=20261223 random=500 case_start=1500 coverage={'K=1..4': 167, 'K=5..65': 167, 'K=66..256': 166} input_bubbles=361 output_stalls=376 sha256=b7c3f3366260924878f980ae342eb4eace6e6aa3f09a47e0099e7762d722f2c4
+vectors=case-02000.txt seed=20261223 random=500 case_start=2000 coverage={'K=1..4': 167, 'K=5..65': 166, 'K=66..256': 167} input_bubbles=355 output_stalls=372 sha256=bf2aa26d00b5c866b57b04cf76c6f789c7f8c0bd96483f1e84e5fe1c458e1c18
+vectors=case-02500.txt seed=20261223 random=500 case_start=2500 coverage={'K=1..4': 166, 'K=5..65': 167, 'K=66..256': 167} input_bubbles=358 output_stalls=376 sha256=6208763eeadd87daacc8a6a60b3620a67e65f3c06866b25dce766bfeea48146d
+vectors=case-03000.txt seed=20261223 random=500 case_start=3000 coverage={'K=1..4': 167, 'K=5..65': 167, 'K=66..256': 166} input_bubbles=359 output_stalls=376 sha256=43996b162e1ff082aebe6c2d1afff02e5d3d531f618e1a86bc1d5fb3256a745e
+vectors=case-03500.txt seed=20261223 random=500 case_start=3500 coverage={'K=1..4': 167, 'K=5..65': 166, 'K=66..256': 167} input_bubbles=361 output_stalls=376 sha256=6bb0a8c2e53761399ba09720efa643d383fc2cc255602a28b52ef7931bbf95a9
+vectors=case-04000.txt seed=20261223 random=500 case_start=4000 coverage={'K=1..4': 166, 'K=5..65': 167, 'K=66..256': 167} input_bubbles=361 output_stalls=372 sha256=f188d17fb8b08b4780d1a70274363a7661a5ba64bcf34ea3e06b2ce271e569f5
+vectors=case-04500.txt seed=20261223 random=500 case_start=4500 coverage={'K=1..4': 167, 'K=5..65': 167, 'K=66..256': 166} input_bubbles=359 output_stalls=376 sha256=a176b7b193889d95fcd6b0894efa9fb592d70f324fc84f3773aa8f18d07f4b8c
+vectors=case-05000.txt seed=20261223 random=500 case_start=5000 coverage={'K=1..4': 167, 'K=5..65': 166, 'K=66..256': 167} input_bubbles=359 output_stalls=376 sha256=db5781c48dc4e1e9ca2f674e87ac7e75624151464caef51f7205a6a670ccece6
+vectors=case-05500.txt seed=20261223 random=500 case_start=5500 coverage={'K=1..4': 166, 'K=5..65': 167, 'K=66..256': 167} input_bubbles=349 output_stalls=376 sha256=6a2312dc6e50fef28bdb0a0320a407dc73c3417caa2bacb4795160aa2ca7f83f
+vectors=case-06000.txt seed=20261223 random=500 case_start=6000 coverage={'K=1..4': 167, 'K=5..65': 167, 'K=66..256': 166} input_bubbles=359 output_stalls=372 sha256=f95d1ca988ebb93f16722e7d3014645cb2f5e02261a0c1c4de51b92de933a30b
+vectors=case-06500.txt seed=20261223 random=500 case_start=6500 coverage={'K=1..4': 167, 'K=5..65': 166, 'K=66..256': 167} input_bubbles=353 output_stalls=376 sha256=d6f86a23b83120e16a677c32e3e2d65ef6b73db7ba08f159102251734b9816f9
+vectors=case-07000.txt seed=20261223 random=500 case_start=7000 coverage={'K=1..4': 166, 'K=5..65': 167, 'K=66..256': 167} input_bubbles=362 output_stalls=376 sha256=3d09fd08acfbbbd31a3ad8e20d44288b56a8073de4a339b5d1655fdc7cfc6e92
+vectors=case-07500.txt seed=20261223 random=500 case_start=7500 coverage={'K=1..4': 167, 'K=5..65': 167, 'K=66..256': 166} input_bubbles=360 output_stalls=376 sha256=ca999bbcf32e7b5d5ea3e07ca0e90b6b77177bfebc27f998b1421ee50fd012e2
+vectors=case-08000.txt seed=20261223 random=500 case_start=8000 coverage={'K=1..4': 167, 'K=5..65': 166, 'K=66..256': 167} input_bubbles=361 output_stalls=372 sha256=381ddd18d06fda460ae30d54841a95a75f231b30fecd22a15c14c3502c11ad89
+vectors=case-08500.txt seed=20261223 random=500 case_start=8500 coverage={'K=1..4': 166, 'K=5..65': 167, 'K=66..256': 167} input_bubbles=356 output_stalls=376 sha256=56c81e3b4e607a59325478e359ce907934b7e126dcc8e0cdb8150050a9ed5e96
+vectors=case-09000.txt seed=20261223 random=500 case_start=9000 coverage={'K=1..4': 167, 'K=5..65': 167, 'K=66..256': 166} input_bubbles=361 output_stalls=376 sha256=307554a1a70adfd33bcef54c48a433368eae53625aadc8f42987b2b0196fdc83
+vectors=case-09500.txt seed=20261223 random=500 case_start=9500 coverage={'K=1..4': 167, 'K=5..65': 166, 'K=66..256': 167} input_bubbles=351 output_stalls=376 sha256=181d390c99c6600a5e5956ec2f186d7b779c6cfec0cbe177e53217e658cb3f7e
+case-00000.txt, 78.8s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:52:08 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-00000.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=294393
+$finish called at time : 2943936 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:15 . Memory (MB): peak = 262.406 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35992 KB (Peak: 35992 KB)
+INFO: Simulation CPU Usage: 74093 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:53:25 2026...
+
+case-00500.txt, 90.1s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:52:13 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-00500.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=297558
+$finish called at time : 2975586 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:26 . Memory (MB): peak = 220.215 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35936 KB (Peak: 35936 KB)
+INFO: Simulation CPU Usage: 83530 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:53:41 2026...
+
+case-01000.txt, 90.1s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:52:20 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-01000.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=296159
+$finish called at time : 2961596 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:26 . Memory (MB): peak = 221.141 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 36016 KB (Peak: 36016 KB)
+INFO: Simulation CPU Usage: 83046 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:53:48 2026...
+
+case-01500.txt, 89.7s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:52:27 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-01500.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=297446
+$finish called at time : 2974466 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:26 . Memory (MB): peak = 219.969 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35872 KB (Peak: 35872 KB)
+INFO: Simulation CPU Usage: 83156 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:53:54 2026...
+
+case-02000.txt, 86.4s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:52:33 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-02000.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=295294
+$finish called at time : 2952946 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:22 . Memory (MB): peak = 220.398 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35876 KB (Peak: 35876 KB)
+INFO: Simulation CPU Usage: 79217 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:53:58 2026...
+
+case-02500.txt, 89.2s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:52:41 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-02500.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=297790
+$finish called at time : 2977906 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:25 . Memory (MB): peak = 221.582 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35864 KB (Peak: 35864 KB)
+INFO: Simulation CPU Usage: 82139 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:54:08 2026...
+
+case-03000.txt, 81.4s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:53:26 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-03000.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=299325
+$finish called at time : 2993256 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:18 . Memory (MB): peak = 263.480 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35932 KB (Peak: 35932 KB)
+INFO: Simulation CPU Usage: 75374 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:54:46 2026...
+
+case-03500.txt, 76.0s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:53:45 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-03500.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=301075
+$finish called at time : 3010756 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:11 . Memory (MB): peak = 213.121 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 36032 KB (Peak: 36032 KB)
+INFO: Simulation CPU Usage: 70421 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:54:58 2026...
+
+case-04000.txt, 68.5s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:53:50 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-04000.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=294135
+$finish called at time : 2941356 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:05 . Memory (MB): peak = 213.363 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35964 KB (Peak: 35964 KB)
+INFO: Simulation CPU Usage: 64577 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:54:57 2026...
+
+case-04500.txt, 70.4s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:53:56 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-04500.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=297302
+$finish called at time : 2973026 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:07 . Memory (MB): peak = 263.379 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35988 KB (Peak: 35988 KB)
+INFO: Simulation CPU Usage: 66686 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:55:05 2026...
+
+case-05000.txt, 74.4s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:54:00 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-05000.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=298024
+$finish called at time : 2980246 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:11 . Memory (MB): peak = 221.449 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 36036 KB (Peak: 36036 KB)
+INFO: Simulation CPU Usage: 70530 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:55:12 2026...
+
+case-05500.txt, 72.4s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:54:10 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-05500.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=297027
+$finish called at time : 2970276 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:09 . Memory (MB): peak = 221.109 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35960 KB (Peak: 35960 KB)
+INFO: Simulation CPU Usage: 68281 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:55:20 2026...
+
+case-06000.txt, 87.3s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:54:47 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-06000.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=299220
+$finish called at time : 2992206 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:24 . Memory (MB): peak = 220.797 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35972 KB (Peak: 35972 KB)
+INFO: Simulation CPU Usage: 83374 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:56:13 2026...
+
+case-06500.txt, 89.0s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:54:58 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-06500.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=298063
+$finish called at time : 2980636 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:26 . Memory (MB): peak = 220.270 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 36024 KB (Peak: 36024 KB)
+INFO: Simulation CPU Usage: 85109 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:56:26 2026...
+
+case-07000.txt, 86.4s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:54:59 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-07000.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=296551
+$finish called at time : 2965516 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:23 . Memory (MB): peak = 263.809 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35984 KB (Peak: 35984 KB)
+INFO: Simulation CPU Usage: 82374 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:56:24 2026...
+
+case-07500.txt, 85.7s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:55:06 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-07500.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=296753
+$finish called at time : 2967536 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:22 . Memory (MB): peak = 219.883 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 36040 KB (Peak: 36040 KB)
+INFO: Simulation CPU Usage: 81265 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:56:31 2026...
+
+case-08000.txt, 86.4s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:55:13 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-08000.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=296617
+$finish called at time : 2966176 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:01:23 . Memory (MB): peak = 263.312 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35872 KB (Peak: 35872 KB)
+INFO: Simulation CPU Usage: 82186 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:56:39 2026...
+
+case-08500.txt, 83.8s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:55:21 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-08500.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=297343
+$finish called at time : 2973436 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:21 . Memory (MB): peak = 221.820 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35936 KB (Peak: 35936 KB)
+INFO: Simulation CPU Usage: 79640 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:56:44 2026...
+
+case-09000.txt, 62.4s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:56:15 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-09000.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=298291
+$finish called at time : 2982916 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:00:59 . Memory (MB): peak = 220.023 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 35864 KB (Peak: 35864 KB)
+INFO: Simulation CPU Usage: 58890 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:57:16 2026...
+
+case-09500.txt, 58.7s
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Wed Dec 23 23:56:26 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/g8/xsim_script.tcl
+# xsim {g8} -testplusarg vectors=../case-09500.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array cases=500 outputs=128000 cycles=298429
+$finish called at time : 2984296 ns : File "<REPO>/sim/tb_array.sv" Line 135
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:00:55 . Memory (MB): peak = 221.156 ; gain = 0.000
+exit
+INFO: Simulation Memory Usage: 36076 KB (Peak: 36076 KB)
+INFO: Simulation CPU Usage: 54999 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 23:57:23 2026...
+
+PASS G8 random=10000 outputs=2560000 failed=0 skipped=0
