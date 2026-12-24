@@ -1,21 +1,21 @@
-# 作品集證據索引
+# Portfolio evidence index
 
-| 交付項目 | 對應證據 |
+| Deliverable | Evidence |
 | --- | --- |
-| RTL 與約束 | [PE／MAC](../rtl/pe.sv) · [陣列](../rtl/systolic_array.sv) · [同步時序外殼](../scripts/timing_harness.sv) · [時序腳本](../scripts/registered_timing.tcl) |
-| 架構圖 | [PE](pe.svg) · [陣列](array.svg) · [繪圖程式](../scripts/draw_architecture.py) |
-| Python 驗證 | [模型](../golden.py) · [4×4／8×8 驗證入口](../run.py) · [16×16 驗證入口](../run_g8.py) · [20 批結果與來源 SHA-256](../verification-g8-xsim.txt) |
-| 模擬波形 | [VCD 與閱讀指南](waveforms.md) · [VCD 預覽程式](../scripts/plot_waveform.py) |
-| 效能比較 | [效能圖](../reports/scaling-k64.png) · [原始 CSV](../reports/scaling-k64.csv) · [比較口徑](../reports/benchmark.md) |
-| Vivado 報告 | [4×4／8×8](../reports/timing-and-utilization.md) · [16×16](../reports/g8-g9.md) · [200 MHz Routed Timing](../reports/registered-16x16-5ns/routed_timing.rpt) · [200 MHz Routed Utilization](../reports/registered-16x16-5ns/routed_utilization.rpt) |
+| RTL and constraints | [PE and MAC](../rtl/pe.sv) · [Array](../rtl/systolic_array.sv) · [Synchronous timing harness](../scripts/timing_harness.sv) · [Timing script](../scripts/registered_timing.tcl) |
+| Architecture diagrams | [PE](pe.svg) · [Array](array.svg) · [Drawing script](../scripts/draw_architecture.py) |
+| Python verification | [Reference model](../golden.py) · [4×4 and 8×8 entry point](../run.py) · [16×16 entry point](../run_g8.py) · [20-batch results and source SHA-256 hashes](../verification-g8-xsim.txt) |
+| Simulation waveforms | [VCDs and viewing guide](waveforms.md) · [VCD preview script](../scripts/plot_waveform.py) |
+| Performance comparison | [Chart](../reports/scaling-k64.png) · [Source CSV](../reports/scaling-k64.csv) · [Benchmark methodology](../reports/benchmark.md) |
+| Vivado reports | [4×4 and 8×8](../reports/timing-and-utilization.md) · [16×16](../reports/g8-g9.md) · [200 MHz routed timing](../reports/registered-16x16-5ns/routed_timing.rpt) · [200 MHz routed utilization](../reports/registered-16x16-5ns/routed_utilization.rpt) |
 
-本次作品集驗收涵蓋檔案、連結、圖表及與既有測試和 Vivado 報告的一致性。功能、週期與時序數字均沿用先前 G5–G9 已保存的驗證成果。依本次範圍，沒有執行新的乾淨目錄重跑或重現驗證。
+The portfolio review checked file completeness, links, figures, and consistency with the saved simulation and Vivado results. Functional checks, cycle counts, and timing values come from the recorded G5–G9 runs. The portfolio review did not include a new clean-directory rerun.
 
-供分享的 ZIP 將報告和日志中的主機名稱與本機絕對路徑替換為通用標記。數值、路徑端點、RTL、測試程式和波形內容保留。ZIP 根目錄的 `EVIDENCE-MANIFEST.tsv` 列出原始檔和封裝檔的 SHA-256，便於查核。
+Published reports and logs use generic placeholders for local host names and absolute paths. Timing values, endpoint names, RTL, test programs, and waveform data are preserved. [The evidence manifest](../EVIDENCE-MANIFEST.tsv) records the source bundle hashes, current published hashes, and metadata redaction status. The English documentation revision updates the published hashes for translated files.
 
-## 日後取回單一隨機案例
+## Retrieve a single random case
 
-下例從主種子 20261223 取回 16×16 的案例 ID 42。請在專案根目錄執行，Icarus 的 `iverilog` 與 `vvp` 須在 PATH。預期出現 `PASS array cases=1 outputs=256`，且退出碼為 0。
+This example retrieves 16×16 case ID 42 from master seed 20261223. Run it from the repository root with Icarus `iverilog` and `vvp` on PATH. The expected result includes `PASS array cases=1 outputs=256` and exit code 0.
 
 ```powershell
 New-Item -ItemType Directory -Force build | Out-Null
@@ -24,4 +24,4 @@ iverilog -g2012 -s tb_array -Ptb_array.D=16 -o build/one-case.vvp rtl/pe.sv rtl/
 vvp build/one-case.vvp +vectors=build/case42.txt
 ```
 
-正式 16×16 紀錄包含每批 500 組的執行耗時、輸出格數、案例起始 ID 與測資雜湊。耗時依機器與並行度而變。
+The full 16×16 log records runtime, output count, starting case ID, and vector hash for each 500-case batch. Runtime varies with the host and the level of parallelism.

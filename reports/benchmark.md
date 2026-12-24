@@ -1,12 +1,12 @@
-# K＝64 單 PE 與 16 PE 週期比較
+# Single-PE vs. 16-PE cycle benchmark at K = 64
 
-兩者使用同一份 A（4×64）和 B（64×4）、同一個兩級 MAC、無供料等待、每拍最多讀一個 INT32。Icarus Verilog 13.0 以握手沿計數，從第一筆有效輸入至最後一格有效輸出，含起訖兩沿。兩版的 16 格各自比對整數參考，全部相符。可用 `sim/tb_benchmark.sv` 重現。
+Both configurations use the same A (4×64) and B (64×4), the same two-stage MAC, uninterrupted input, and a readout of at most one INT32 value per cycle. The Icarus Verilog 13.0 benchmark counts cycles from the first input handshake through the final output handshake, including both endpoints. All 16 results in each configuration matched the integer reference. See [the benchmark testbench](../sim/tb_benchmark.sv).
 
-| 配置 | 工作量 | 活躍輸入 | 排空 | 讀出 | 格間啟動 | 總拍數 |
+| Configuration | Work | Input cycles | Drain cycles | Readout cycles | Starts between outputs | Total cycles |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 單 PE | 1,024 MAC | 1,024 | 16 | 16 | 15 | **1,071** |
-| 16 PE（4×4） | 1,024 MAC | 64 | 7 | 16 | 0 | **87** |
+| Single PE | 1,024 MACs | 1,024 | 16 | 16 | 15 | **1,071** |
+| 16 PEs (4×4) | 1,024 MACs | 64 | 7 | 16 | 0 | **87** |
 
-加速比為 1,071 ÷ 87＝**12.31×**。單 PE 用 D＝1 的同一套控制器依列計算 16 格，每格需 64 拍輸入、1 拍排空、1 拍讀出，格間另需 1 拍 start。4×4 每拍收 A 的一欄與 B 的一列，各 4 個 INT8，依靠 PE 轉送重用。單 PE 每拍接收 2 個 INT8，4×4 每拍接收 8 個。兩版維持等量輸出與相同讀出頻寬。測量範圍涵蓋陣列介面，片外資料搬運不在計時區間。
+The measured speedup in cycles is 1,071 ÷ 87 = **12.31×**. The single PE uses the same controller with D = 1 and computes the 16 outputs in row-major order. Each output takes 64 input cycles, one drain cycle, and one readout cycle. A start cycle separates outputs. Each 4×4 input beat carries one column of A and one row of B, four INT8 values each. Forwarding among the PEs enables operand reuse. The single PE accepts two INT8 operands per input cycle and the 4×4 array accepts eight. Both configurations produce the same number of outputs at the same readout bandwidth. Timing covers the core interface and excludes off-chip transfers.
 
-以 100 MHz 換算，單 PE 為 10.71 μs，4×4 為 0.87 μs。兩者均為 RTL 拍數換算。4×4 有效算力約 2.35 GOPS，峰值 3.20 GOPS，利用率約 73.6%（每 MAC 計 2 ops）。8×8 的 K＝64 無等待單塊試驗用 143 拍，完成 4,096 MAC。在 100 MHz 下對應 5.73 GOPS，有效利用率約 44.8%。8×8 的讀出佔 64 拍，增加 PE 會同時增加每塊要讀出的結果數。
+At 100 MHz, the measured RTL cycle counts correspond to 10.71 μs for one PE and 0.87 μs for the 4×4 array. The 4×4 array delivers about 2.35 effective GOPS at a theoretical peak of 3.20 GOPS, or about 73.6% utilization, counting each MAC as two operations. The 8×8 tile completes 4,096 MACs in 143 cycles at K = 64 without stalls. At 100 MHz this corresponds to 5.73 effective GOPS and about 44.8% utilization. Readout consumes 64 of those cycles because the larger tile produces more results.
